@@ -1,0 +1,16 @@
+# Xmemos — Official Website
+# Copyright (C) 2026 Xmemos Contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+node_modules/
+dist/
+.astro/
+.vercel/
+.netlify/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db

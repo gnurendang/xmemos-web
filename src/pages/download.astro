@@ -1,0 +1,66 @@
+---
+// Xmemos — Official Website
+// Copyright (C) 2026 Xmemos Contributors
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SubpageHeader from '@/components/layout/SubpageHeader.astro';
+import ReleaseExplorer from '@/components/downloads/ReleaseExplorer.svelte';
+import { fetchGitHubReleases } from '@/lib/github/client';
+import { loadFallbackSnapshot } from '@/lib/github/snapshot';
+import {
+  buildBreadcrumbSchema,
+  buildSoftwareApplicationSchema,
+} from '@/lib/seo/jsonld';
+import { SITE } from '@/config/site';
+
+const liveBuildData = await fetchGitHubReleases({
+  token: process.env.GITHUB_TOKEN,
+});
+
+// Guarantee `/download` never bakes an empty error page if GitHub API hiccups during build.
+const initialReleaseData =
+  liveBuildData.status === 'error' ? loadFallbackSnapshot() : liveBuildData;
+
+const siteOrigin = Astro.site?.toString() ?? SITE.url;
+const latestVersion = initialReleaseData.releases[0]?.tagName;
+
+const downloadJsonLd = [
+  buildSoftwareApplicationSchema({
+    siteUrl: siteOrigin,
+    softwareVersion: latestVersion,
+  }),
+  buildBreadcrumbSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Download', path: '/download' },
+    ],
+    siteOrigin,
+  ),
+];
+---
+
+<BaseLayout
+  title={`Download ${SITE.name} — Android, GNU/Linux, Windows & macOS Packages`}
+  description="Download verified offline packages for Xmemos (Android APK, GNU/Linux AppImage and Flatpak, Windows NSIS and Portable ZIP, macOS DMG) with SHA-256 checksums and signing certificates."
+  canonicalPath="/download"
+  jsonLd={downloadJsonLd}
+>
+  <SubpageHeader currentPath="/download" />
+
+  <section class="mx-auto max-w-5xl px-5 pt-8 pb-16 sm:px-10 sm:py-10">
+    <header class="text-center">
+      <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        Download Xmemos
+      </h1>
+      <p class="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-600">
+        Verified stable and pre-release offline packages for Android, GNU/Linux, Windows, and macOS
+        with SHA-256 checksums and APK signing certificates. Zero adware, zero third-party mirrors.
+      </p>
+    </header>
+
+    <div class="mt-8 sm:mt-10">
+      <ReleaseExplorer client:idle initialData={initialReleaseData} />
+    </div>
+  </section>
+</BaseLayout>

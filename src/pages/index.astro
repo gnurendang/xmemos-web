@@ -1,0 +1,43 @@
+---
+// Xmemos — Official Website
+// Copyright (C) 2026 Xmemos Contributors
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/home/Hero.astro';
+import FeatureGrid from '@/components/home/FeatureGrid.astro';
+import FaqSection from '@/components/home/FaqSection.astro';
+import DonateSection from '@/components/home/DonateSection.astro';
+import { FAQ_ITEMS } from '@/config/faq';
+import { SITE } from '@/config/site';
+import { loadFallbackSnapshot } from '@/lib/github/snapshot';
+import {
+  buildFaqSchema,
+  buildSoftwareApplicationSchema,
+  buildWebSiteSchema,
+} from '@/lib/seo/jsonld';
+
+const latestSnapshotVersion = loadFallbackSnapshot().releases[0]?.tagName;
+const siteOrigin = Astro.site?.toString() ?? SITE.url;
+
+const homeJsonLd = [
+  buildWebSiteSchema(siteOrigin),
+  buildSoftwareApplicationSchema({
+    siteUrl: siteOrigin,
+    softwareVersion: latestSnapshotVersion,
+  }),
+  buildFaqSchema(FAQ_ITEMS),
+];
+---
+
+<BaseLayout
+  title={`${SITE.name} — Strictly Offline Free Software Microblogging & Notes`}
+  description={SITE.description}
+  canonicalPath="/"
+  jsonLd={homeJsonLd}
+>
+  <Hero />
+  <FeatureGrid />
+  <FaqSection />
+  <DonateSection />
+</BaseLayout>

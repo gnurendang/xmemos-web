@@ -1,0 +1,50 @@
+---
+// Xmemos — Official Website
+// Copyright (C) 2026 Xmemos Contributors
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+import { FAQ_ITEMS } from '@/config/faq';
+---
+
+<section id="help" class="cv-section mx-auto max-w-4xl scroll-mt-10 px-5 py-12 sm:px-10 sm:py-16">
+  <div class="text-center">
+    <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      Frequently Asked Questions
+    </h2>
+  </div>
+
+  <ul class="mt-10 space-y-7 sm:mt-12 sm:space-y-8">
+    {
+      FAQ_ITEMS.map((item) => (
+        <li class="relative pl-5 sm:pl-6">
+          <span
+            class="absolute top-2.5 left-0 h-2 w-2 rounded-full bg-slate-800"
+            aria-hidden="true"
+          ></span>
+          <h3 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">{item.question}</h3>
+          <div class="mt-2 space-y-2.5 text-[15px] leading-relaxed text-slate-600 sm:mt-2.5">
+            {item.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+            {item.links && item.links.length > 0 && (
+              <ul class="list-disc space-y-1 pl-5 pt-1">
+                {item.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      target={link.external ? '_blank' : undefined}
+                      rel={link.external ? 'noopener noreferrer' : undefined}
+                      class="font-medium text-[#0a84ff] underline decoration-[#0a84ff]/50 underline-offset-2 hover:text-[#0056d2]"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,0 +1,51 @@
+---
+// Xmemos — Official Website
+// Copyright (C) 2026 Xmemos Contributors
+// SPDX-License-Identifier: AGPL-3.0-or-later
+---
+
+<button
+  id="xm-back-to-top"
+  transition:persist="xm-back-to-top"
+  type="button"
+  aria-label="Scroll back to top"
+  class="brand-icon-badge pointer-events-none fixed right-5 bottom-5 z-40 inline-flex h-11 w-11 translate-y-3 items-center justify-center rounded-full text-white opacity-0 will-change-transform transition-[opacity,transform] duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a84ff] sm:right-6 sm:bottom-6"
+>
+  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0-6 6m6-6 6 6" />
+  </svg>
+</button>
+
+<script>
+  let isVisible = false;
+
+  const updateBackToTop = (): void => {
+    const btn = document.getElementById('xm-back-to-top');
+    if (!btn) return;
+    const next = window.scrollY > 360;
+    if (next === isVisible && btn.dataset.xmSynced === 'true') return;
+    isVisible = next;
+    btn.dataset.xmSynced = 'true';
+    btn.classList.toggle('opacity-0', !isVisible);
+    btn.classList.toggle('translate-y-3', !isVisible);
+    btn.classList.toggle('pointer-events-none', !isVisible);
+    btn.classList.toggle('opacity-100', isVisible);
+    btn.classList.toggle('translate-y-0', isVisible);
+    btn.classList.toggle('pointer-events-auto', isVisible);
+  };
+
+  const initBackToTop = (): void => {
+    const btn = document.getElementById('xm-back-to-top');
+    if (!btn) return;
+
+    if (btn.dataset.xmBound !== 'true') {
+      btn.dataset.xmBound = 'true';
+      window.addEventListener('scroll', updateBackToTop, { passive: true });
+      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    updateBackToTop();
+  };
+
+  document.addEventListener('astro:page-load', initBackToTop);
+</script>

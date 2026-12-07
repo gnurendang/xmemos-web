@@ -1,0 +1,58 @@
+---
+// Xmemos — Official Website
+// Copyright (C) 2026 Xmemos Contributors
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+import { DONATE_CONFIG } from '@/config/donate';
+---
+
+<section id="donate" class="cv-section mx-auto max-w-3xl scroll-mt-10 px-5 py-12 text-center sm:px-10 sm:py-16">
+  <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+    {DONATE_CONFIG.heading}
+  </h2>
+
+  <p class="mx-auto mt-3.5 max-w-xl text-[15px] leading-relaxed text-slate-600 sm:mt-4">
+    {DONATE_CONFIG.intro}
+  </p>
+
+  <!-- Centered Trakteer QR Card (clean quiet-zone framing, zero clutter) -->
+  <div class="mt-8 flex flex-col items-center sm:mt-10">
+    <div class="inline-flex flex-col items-center rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-7">
+      <a
+        href={DONATE_CONFIG.trakteer.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-metric-donate="trakteer-qr"
+        aria-label="Open Trakteer donation page"
+        class="block rounded-2xl bg-white p-2 transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#be1e2d]"
+      >
+        <img
+          src={DONATE_CONFIG.trakteer.qrSrc}
+          alt={DONATE_CONFIG.trakteer.qrAlt}
+          width="240"
+          height="240"
+          loading="lazy"
+          decoding="async"
+          class="h-48 w-48 object-contain sm:h-60 sm:w-60"
+        />
+      </a>
+
+      <p class="mt-3 max-w-[16rem] text-xs leading-relaxed text-slate-600">
+        {DONATE_CONFIG.trakteer.caption}
+      </p>
+
+      <a
+        href={DONATE_CONFIG.trakteer.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-metric-donate="trakteer-button"
+        class="btn mt-5 rounded-full border-[#be1e2d] bg-[#be1e2d] px-6 text-sm font-semibold text-white shadow-xs transition-colors hover:border-[#9f1724] hover:bg-[#9f1724]"
+      >
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21s-7.5-4.8-9.5-9.1C.9 8.5 2.8 5 6.4 5c2.1 0 3.7 1.1 4.6 2.5C11.9 6.1 13.5 5 15.6 5c3.6 0 5.5 3.5 3.9 6.9C17.5 16.2 12 21 12 21Z" />
+        </svg>
+        <span>{DONATE_CONFIG.trakteer.ctaLabel}</span>
+      </a>
+    </div>
+  </div>
+</section>

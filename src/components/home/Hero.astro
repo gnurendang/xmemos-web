@@ -1,0 +1,44 @@
+---
+// Xmemos — Official Website
+// Copyright (C) 2026 Xmemos Contributors
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+import { SITE } from '@/config/site';
+import Navbar from '@/components/layout/Navbar.astro';
+import WaveDivider from '@/components/layout/WaveDivider.astro';
+import HeroCarousel from './HeroCarousel.astro';
+---
+
+<section class="brand-gradient-bg relative z-40 text-white">
+  <Navbar currentPath="/" />
+
+  <div class="relative z-30 mx-auto max-w-6xl px-5 pt-5 pb-4 sm:px-10 sm:pt-8 lg:pt-14 lg:pb-0">
+    <div class="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-8">
+      <!-- Left Column: Centered on mobile/tablet, left-aligned on desktop -->
+      <div class="text-center lg:col-span-6 lg:pb-20 lg:text-left">
+        <h1 class="text-[2rem] leading-[1.15] font-extrabold tracking-tight text-white sm:text-5xl">
+          {SITE.tagline}
+        </h1>
+        <p class="mx-auto mt-3.5 max-w-md text-[15px] leading-relaxed text-sky-100/90 sm:mt-4 sm:text-lg lg:mx-0">
+          Privacy-first, 100% offline free software for microblogging and knowledge capture with 1:1 Official Memos SQLite compatibility.
+        </p>
+
+        <div class="mt-7 flex items-center justify-center gap-3 sm:mt-8 sm:gap-4 lg:justify-start">
+          <a href="/download" class="pill-outline-btn">
+            Download
+          </a>
+          <a href="#features" class="pill-outline-btn">
+            Read More
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Laptop Mockup straddling the middle of the SVG wave curve -->
+      <div class="relative z-30 -mb-14 px-2 sm:-mb-24 sm:px-0 lg:col-span-6 lg:-mb-44 lg:translate-y-12">
+        <HeroCarousel />
+      </div>
+    </div>
+  </div>
+
+  <WaveDivider variant="hero-bottom" />
+</section>

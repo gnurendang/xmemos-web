@@ -1,0 +1,198 @@
+---
+// Xmemos — Official Website
+// Copyright (C) 2026 Xmemos Contributors
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+interface SlideItem {
+  readonly id: string;
+  readonly label: string;
+  readonly src: string;
+  readonly srcSmall: string;
+  readonly alt: string;
+}
+
+const SLIDES: readonly SlideItem[] = [
+  {
+    id: 'home',
+    label: 'Workspace Home',
+    src: '/images/xmemos-home.webp',
+    srcSmall: '/images/xmemos-home-sm.webp',
+    alt: 'Xmemos desktop workspace showing memo timeline, quick filters, and monthly activity calendar',
+  },
+  {
+    id: 'editor',
+    label: 'New Memo Editor',
+    src: '/images/xmemos-editor.webp',
+    srcSmall: '/images/xmemos-editor-sm.webp',
+    alt: 'Xmemos New Memo editor with Markdown, KaTeX math, visibility selector, and custom timestamp',
+  },
+  {
+    id: 'map',
+    label: 'Interactive Map',
+    src: '/images/xmemos-map.webp',
+    srcSmall: '/images/xmemos-map-sm.webp',
+    alt: 'Xmemos interactive offline vector and OpenStreetMap view with pinned locations and OsmAnd handoff',
+  },
+  {
+    id: 'review',
+    label: 'Daily Review',
+    src: '/images/xmemos-review.webp',
+    srcSmall: '/images/xmemos-review-sm.webp',
+    alt: 'Xmemos Daily Review monthly calendar and random memo resurfacing view',
+  },
+] as const;
+---
+
+<div
+  class="mx-auto w-full max-w-[430px] sm:max-w-[480px] lg:max-w-[500px]"
+  data-xm-carousel
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="Xmemos application screens"
+>
+  <!-- Realistic Minimalist Laptop Hardware Frame (box-shadow instead of heavy GPU filter drop-shadow) -->
+  <div class="relative">
+    <!-- Laptop Lid / Screen Bezel -->
+    <div
+      class="relative overflow-hidden rounded-t-[14px] border-x-[7px] border-t-[14px] border-b-[7px] border-[#11151d] bg-[#090b10] shadow-[0_22px_40px_-14px_rgba(6,40,122,0.42)] ring-1 ring-white/15 sm:rounded-t-[16px] sm:border-x-[9px] sm:border-t-[16px] sm:border-b-[8px]"
+    >
+      <!-- Subtle Centered Webcam Dot -->
+      <span
+        class="pointer-events-none absolute -top-[10px] left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-slate-600/80 ring-1 ring-slate-800 sm:-top-[11px]"
+        aria-hidden="true"
+      ></span>
+
+      <!-- Sliding App Viewport -->
+      <div
+        data-xm-track
+        class="flex aspect-[1680/1012] w-full will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+      >
+        {
+          SLIDES.map((slide, idx) => (
+            <div class="w-full shrink-0" aria-label={`${idx + 1} of ${SLIDES.length}: ${slide.label}`}>
+              <img
+                src={slide.src}
+                srcset={`${slide.srcSmall} 840w, ${slide.src} 1440w`}
+                sizes="(max-width: 640px) 88vw, 500px"
+                width="1440"
+                height="867"
+                alt={slide.alt}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                fetchpriority={idx === 0 ? 'high' : 'auto'}
+                class="block h-full w-full object-cover"
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Laptop Machined Aluminum Base / Keyboard Deck Lip -->
+    <div
+      class="relative -mx-[4.5%] h-3 rounded-b-[12px] bg-gradient-to-b from-[#d6dde6] via-[#a3b0c0] to-[#64748b] shadow-[0_14px_24px_-10px_rgba(15,23,42,0.38),inset_0_1px_0_rgba(255,255,255,0.75)] sm:h-3.5"
+      aria-hidden="true"
+    >
+      <!-- Centered Thumb-Notch Indentation -->
+      <div class="mx-auto h-1 w-14 rounded-b-md bg-slate-500/60 sm:h-1.5 sm:w-16"></div>
+    </div>
+  </div>
+
+  <!-- Minimal Slide Indicators -->
+  <div class="mt-4 flex items-center justify-center gap-2" role="tablist" aria-label="Choose app screen">
+    {
+      SLIDES.map((slide, idx) => (
+        <button
+          type="button"
+          role="tab"
+          data-xm-dot={idx}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          aria-label={`Show ${slide.label}`}
+          class:list={[
+            'h-2 rounded-full transition-[width,background-color] duration-300',
+            idx === 0
+              ? 'w-7 bg-[#0a84ff]'
+              : 'w-2 bg-slate-300 hover:bg-[#0a84ff]/70',
+          ]}
+        />
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  let carouselAbortController: AbortController | null = null;
+  let carouselTimerId: number | undefined;
+
+  const stopCarouselAuto = (): void => {
+    if (carouselTimerId !== undefined) {
+      window.clearInterval(carouselTimerId);
+      carouselTimerId = undefined;
+    }
+  };
+
+  const teardownHeroCarousel = (): void => {
+    stopCarouselAuto();
+    carouselAbortController?.abort();
+    carouselAbortController = null;
+  };
+
+  const initHeroCarousel = (): void => {
+    teardownHeroCarousel();
+
+    const carousel = document.querySelector<HTMLElement>('[data-xm-carousel]');
+    const track = carousel?.querySelector<HTMLElement>('[data-xm-track]');
+    const dots = carousel ? Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-xm-dot]')) : [];
+
+    if (!carousel || !track || dots.length <= 1) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    carouselAbortController = controller;
+
+    let activeIndex = 0;
+    const total = dots.length;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const goTo = (nextIndex: number): void => {
+      activeIndex = ((nextIndex % total) + total) % total;
+      track.style.transform = `translate3d(-${activeIndex * 100}%, 0, 0)`;
+
+      dots.forEach((dot, idx) => {
+        const isCurrent = idx === activeIndex;
+        dot.setAttribute('aria-selected', String(isCurrent));
+        dot.classList.toggle('w-7', isCurrent);
+        dot.classList.toggle('bg-[#0a84ff]', isCurrent);
+        dot.classList.toggle('w-2', !isCurrent);
+        dot.classList.toggle('bg-slate-300', !isCurrent);
+      });
+    };
+
+    const startAuto = (): void => {
+      if (prefersReducedMotion || carouselTimerId !== undefined) return;
+      carouselTimerId = window.setInterval(() => goTo(activeIndex + 1), 4200);
+    };
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener(
+        'click',
+        () => {
+          stopCarouselAuto();
+          goTo(idx);
+          startAuto();
+        },
+        { signal },
+      );
+    });
+
+    carousel.addEventListener('mouseenter', stopCarouselAuto, { signal });
+    carousel.addEventListener('mouseleave', startAuto, { signal });
+    carousel.addEventListener('focusin', stopCarouselAuto, { signal });
+    carousel.addEventListener('focusout', startAuto, { signal });
+
+    startAuto();
+  };
+
+  document.addEventListener('astro:before-swap', teardownHeroCarousel);
+  document.addEventListener('astro:page-load', initHeroCarousel);
+</script>

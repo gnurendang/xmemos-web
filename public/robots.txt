@@ -1,0 +1,8 @@
+# Xmemos — Official Website
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://xmemos.unix.my.id/sitemap-index.xml

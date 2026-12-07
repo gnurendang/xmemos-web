@@ -1,0 +1,20 @@
+---
+// Xmemos — Official Website
+// Copyright (C) 2026 Xmemos Contributors
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+import Navbar from './Navbar.astro';
+import WaveDivider from './WaveDivider.astro';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<div class="brand-gradient-bg relative z-40 text-white">
+  <Navbar currentPath={currentPath} />
+  <div class="h-3 sm:h-6"></div>
+  <WaveDivider variant="subpage-bottom" />
+</div>

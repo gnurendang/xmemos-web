@@ -1,0 +1,42 @@
+# Xmemos — Official Website
+# Copyright (C) 2026 Xmemos Contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Local development container (Podman & Docker Compose Spec compatible).
+#
+# Quick start:
+#   podman compose up            # or: docker compose up
+#   podman compose down -v       # reset container + node_modules volume
+#
+# See docs/CONTAINER_DEV.md for full troubleshooting and alternatives.
+
+services:
+  web:
+    image: docker.io/library/node:24-slim
+    container_name: xmemos-web-dev
+    working_dir: /workspace
+    ports:
+      - "4321:4321"
+    environment:
+      - NODE_ENV=development
+      - ASTRO_TELEMETRY_DISABLED=1
+      - CI=false
+      # Optional: pass a GitHub PAT from your host shell to raise API rate limit
+      # - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+    volumes:
+      # On SELinux hosts (Fedora/RHEL), append :Z to the bind mount if needed.
+      - .:/workspace:cached
+      - xmemos_node_modules:/workspace/node_modules
+      - xmemos_pnpm_store:/root/.local/share/pnpm/store
+    command: >
+      sh -c "
+        corepack enable &&
+        corepack prepare pnpm@12.26.0 --activate &&
+        pnpm install &&
+        pnpm dev
+      "
+    restart: unless-stopped
+
+volumes:
+  xmemos_node_modules:
+  xmemos_pnpm_store:

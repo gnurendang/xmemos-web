@@ -1,0 +1,23 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": [
+    ".astro/types.d.ts",
+    "astro.config.ts",
+    "vite.config.ts",
+    "functions/**/*",
+    "netlify/**/*",
+    "src/**/*",
+    "tests/**/*"
+  ],
+  "exclude": ["dist", "node_modules"]
+}

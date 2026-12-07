@@ -1,0 +1,69 @@
+---
+// Xmemos — Official Website
+// Copyright (C) 2026 Xmemos Contributors
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+import { SITE } from '@/config/site';
+import { serializeJsonLd, type JsonLdNode } from '@/lib/seo/jsonld';
+
+export interface SeoHeadProps {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
+  jsonLd?: JsonLdNode | readonly JsonLdNode[];
+}
+
+const {
+  title = `${SITE.name} — Strictly Offline Free Software Microblogging & Notes`,
+  description = SITE.description,
+  canonicalPath = '/',
+  noindex = false,
+  ogType = 'website',
+  ogImage = SITE.ogImage,
+  ogImageAlt = SITE.ogImageAlt,
+  jsonLd,
+} = Astro.props as SeoHeadProps;
+
+const siteOrigin = Astro.site?.toString() ?? SITE.url;
+const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
+const ogImageUrl = new URL(ogImage, siteOrigin).toString();
+const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow';
+const serializedJsonLd = jsonLd ? serializeJsonLd(jsonLd) : null;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robotsContent} />
+<meta name="generator" content={Astro.generator} />
+{!noindex && <link rel="canonical" href={canonicalUrl} />}
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#0056d2" />
+
+<!-- Open Graph -->
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content={String(SITE.ogImageWidth)} />
+<meta property="og:image:height" content={String(SITE.ogImageHeight)} />
+<meta property="og:image:alt" content={ogImageAlt} />
+
+<!-- Twitter / Social Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={ogImageAlt} />
+
+{serializedJsonLd && <script is:inline type="application/ld+json" set:html={serializedJsonLd} />}

@@ -1,0 +1,69 @@
+---
+// Xmemos — Official Website
+// Copyright (C) 2026 Xmemos Contributors
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+import { ClientRouter } from 'astro:transitions';
+import '@/styles/global.css';
+import Footer from '@/components/layout/Footer.astro';
+import BackToTop from '@/components/layout/BackToTop.astro';
+import SeoHead, { type SeoHeadProps } from '@/components/layout/SeoHead.astro';
+
+type Props = SeoHeadProps;
+
+const seoProps: Props = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <SeoHead {...seoProps} />
+    <ClientRouter fallback="swap" />
+  </head>
+  <body class="text-slate-700 antialiased">
+    <div class="site-sheet flex min-h-dvh flex-col">
+      <main class="flex-1">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <BackToTop />
+
+    <script>
+      import { trackDonateClick, trackPageView } from '@/lib/metrics/beacon';
+
+      let metricsAbortController: AbortController | null = null;
+
+      const teardownMetrics = (): void => {
+        metricsAbortController?.abort();
+        metricsAbortController = null;
+      };
+
+      const initMetrics = (): void => {
+        teardownMetrics();
+
+        const controller = new AbortController();
+        const { signal } = controller;
+        metricsAbortController = controller;
+
+        trackPageView(window.location.pathname);
+
+        document.querySelectorAll<HTMLElement>('[data-metric-donate]').forEach((el) => {
+          el.addEventListener(
+            'click',
+            () => {
+              const via = el.dataset.metricDonate;
+              if (via === 'trakteer-qr' || via === 'trakteer-button') {
+                trackDonateClick(via);
+              }
+            },
+            { signal },
+          );
+        });
+      };
+
+      document.addEventListener('astro:before-swap', teardownMetrics);
+      document.addEventListener('astro:page-load', initMetrics);
+    </script>
+  </body>
+</html>

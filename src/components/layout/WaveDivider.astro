@@ -1,0 +1,68 @@
+---
+// Xmemos — Official Website
+// Copyright (C) 2026 Xmemos Contributors
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+interface Props {
+  variant: 'hero-bottom' | 'subpage-bottom' | 'footer-top';
+}
+
+const { variant } = Astro.props;
+---
+
+{
+  variant === 'hero-bottom' && (
+    <div class="pointer-events-none relative z-10 -mb-[2px] w-full overflow-hidden leading-none" aria-hidden="true">
+      <svg
+        viewBox="0 0 1440 240"
+        preserveAspectRatio="none"
+        class="block h-32 w-full sm:h-40 lg:h-48"
+      >
+        <path
+          fill="#ffffff"
+          d="M0,136 C115,156 185,228 325,228 C485,228 595,78 770,78 C915,78 965,146 1110,146 C1255,146 1350,42 1440,54 L1440,240 L0,240 Z"
+        />
+      </svg>
+      <!-- 2px white seam-cap eliminates 1px sub-pixel gradient bleed on fractional-DPR Android screens -->
+      <div class="-mt-[1px] h-[2px] w-full bg-white"></div>
+    </div>
+  )
+}
+
+{
+  variant === 'subpage-bottom' && (
+    <div class="pointer-events-none relative z-10 -mb-[2px] w-full overflow-hidden leading-none" aria-hidden="true">
+      <svg
+        viewBox="0 0 1440 190"
+        preserveAspectRatio="none"
+        class="block h-24 w-full sm:h-32 lg:h-36"
+      >
+        <path
+          fill="#ffffff"
+          d="M0,104 C110,122 180,178 320,178 C475,178 585,56 760,56 C905,56 960,114 1105,114 C1245,114 1345,4 1440,12 L1440,190 L0,190 Z"
+        />
+      </svg>
+      <!-- 2px white seam-cap eliminates 1px sub-pixel gradient bleed on fractional-DPR Android screens -->
+      <div class="-mt-[1px] h-[2px] w-full bg-white"></div>
+    </div>
+  )
+}
+
+{
+  variant === 'footer-top' && (
+    <div class="pointer-events-none relative z-10 -mt-[2px] w-full overflow-hidden leading-none" aria-hidden="true">
+      <!-- 2px white seam-cap eliminates 1px sub-pixel gradient bleed on fractional-DPR Android screens -->
+      <div class="-mb-[1px] h-[2px] w-full bg-white"></div>
+      <svg
+        viewBox="0 0 1440 220"
+        preserveAspectRatio="none"
+        class="block h-28 w-full sm:h-36 lg:h-44"
+      >
+        <path
+          fill="#ffffff"
+          d="M0,0 L1440,0 L1440,196 C1335,202 1240,86 1085,86 C940,86 880,152 740,152 C570,152 465,16 305,16 C165,16 95,82 0,98 Z"
+        />
+      </svg>
+    </div>
+  )
+}

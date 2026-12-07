@@ -1,0 +1,16 @@
+{
+  "name": "Xmemos",
+  "short_name": "Xmemos",
+  "description": "Privacy-first, 100% offline-first microblogging and knowledge-capture free software licensed under GNU AGPL-3.0-or-later.",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#0056d2",
+  "background_color": "#06287a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
