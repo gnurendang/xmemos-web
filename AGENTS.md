@@ -21,6 +21,7 @@ This file is the **Single Source of Truth (SSOT)** for every AI coding assistant
   - Support all 4 Xmemos platforms: **Android**, **GNU/Linux**, **Windows**, and **macOS**.
   - NEVER display "Recommended" banners/labels, raw GitHub download counters (`1 downloads`), or duplicate release tags (`Xmemos v1.0.2 v1.0.2`).
   - NEVER place `asset.sizeFormatted` inside a `truncate` container with `asset.name`.
+  - ALWAYS keep `min-w-0` on CSS Grid items containing `<pre>` blocks and `max-w-full break-all` on long verification asset links in `VerifyDrawer.svelte` so mobile viewports never clip code blocks or push `Copy` buttons off-screen.
   - NEVER use `text-slate-400` for readable text on white surfaces (use `text-slate-500` / `text-slate-600` for WCAG AA `>= 4.5:1`), and keep mobile buttons/tabs `>= 44px` tall with unique `aria-label` attributes.
 - **Zero GitHub Clutter Outside Footer**: NEVER add GitHub navigation links or repetitive `GitHub` / `gnurendang/xmemos` text to Hero, Features, FAQ, Donate, Privacy, or `/download` UI text. GitHub links belong **exclusively in `src/components/layout/Footer.astro`**.
 - **Strict 2026 Anti-AI-Slop & Motion Ban**:

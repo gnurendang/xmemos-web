@@ -2,6 +2,13 @@
 
 All notable changes to **Xmemos — Official Website** are documented in this file.
 
+## [1.0.2] - 2026-12-08
+
+### Fixed
+- **Mobile Overflow in `/download` Verification Drawer (`VerifyDrawer.svelte`):**
+  - Added `min-w-0` to the CSS Grid container and grid children (`grid-cols-1 sm:grid-cols-2`) plus `max-w-full` on `<pre>` command blocks so long `sha256sum` / `apksigner` commands scroll cleanly inside the box instead of pushing the `Copy` button off-screen on mobile viewports.
+  - Replaced `nowrap` DaisyUI `.btn` pills on long verification asset links (`.apk.idsig`, `SHA256SUMS.txt`, `SIGNING-CERT.txt`) with responsive `max-w-full break-all` bordered links so filenames never clip on narrow screens (`320px`+).
+
 ## [1.0.1] - 2026-12-08
 
 ### Changed

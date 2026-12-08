@@ -1,6 +1,6 @@
 # Architecture Overview (`docs/ARCHITECTURE.md`)
 
-**Xmemos — Official Website (`v1.0.1`)** is a strictly static-first Astro 7 web application with isolated Svelte 5 Runes interactivity exclusively on `/download` and lightweight Edge Functions for release caching and optional anonymous metrics.
+**Xmemos — Official Website (`v1.0.2`)** is a strictly static-first Astro 7 web application with isolated Svelte 5 Runes interactivity exclusively on `/download` and lightweight Edge Functions for release caching and optional anonymous metrics.
 
 ## Core Design Principles
 

@@ -1,4 +1,4 @@
-# Xmemos — Official Website (`v1.0.1`)
+# Xmemos — Official Website (`v1.0.2`)
 
 Official landing page and verified multi-platform download portal for **[Xmemos](https://github.com/gnurendang/xmemos)** — privacy-first, 100% offline-first microblogging and knowledge-capture free software with 1:1 Official Memos SQLite compatibility.
 

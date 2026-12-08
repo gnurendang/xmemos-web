@@ -38,21 +38,21 @@
   }
 </script>
 
-<details class="group border-t border-slate-200 pt-5">
+<details class="group min-w-0 border-t border-slate-200 pt-5">
   <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-1 text-sm font-semibold text-slate-900">
-    <span>Verify checksums &amp; APK signing certificate ({tagName})</span>
-    <span class="text-xs font-normal text-slate-500 group-open:hidden">Show commands</span>
-    <span class="hidden text-xs font-normal text-slate-500 group-open:inline">Hide</span>
+    <span class="min-w-0">Verify checksums &amp; APK signing certificate ({tagName})</span>
+    <span class="shrink-0 text-xs font-normal text-slate-500 group-open:hidden">Show commands</span>
+    <span class="hidden shrink-0 text-xs font-normal text-slate-500 group-open:inline">Hide</span>
   </summary>
 
-  <div class="mt-4 space-y-4">
+  <div class="mt-4 min-w-0 space-y-4">
     {#if verificationAssets.length > 0}
-      <div class="flex flex-wrap gap-2">
+      <div class="flex min-w-0 flex-wrap gap-2">
         {#each verificationAssets as item (item.id)}
           <a
             href={item.downloadUrl}
             rel="noopener noreferrer"
-            class="btn btn-xs border-slate-300 bg-white font-mono text-slate-700 hover:bg-slate-50"
+            class="inline-flex max-w-full items-center rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-[11px] leading-snug break-all text-slate-700 transition-colors hover:border-[#0a84ff] hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a84ff] sm:text-xs"
           >
             {item.name} ({item.sizeFormatted})
           </a>
@@ -60,33 +60,33 @@
       </div>
     {/if}
 
-    <div class="grid gap-4 sm:grid-cols-2">
-      <div>
+    <div class="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+      <div class="min-w-0">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-medium text-slate-600">SHA-256 Checksum</span>
           <button
             type="button"
             onclick={() => copyCommand(sha256Cmd)}
-            class="btn btn-ghost btn-xs text-slate-600 hover:text-slate-900"
+            class="btn btn-ghost btn-xs shrink-0 text-slate-600 hover:text-slate-900"
           >
             {copiedCommand === sha256Cmd ? 'Copied' : 'Copy'}
           </button>
         </div>
-        <pre class="mt-1.5 overflow-x-auto rounded-lg bg-slate-900 px-3.5 py-2.5 font-mono text-xs text-slate-100"><code>{sha256Cmd}</code></pre>
+        <pre class="mt-1.5 max-w-full overflow-x-auto rounded-lg bg-slate-900 px-3.5 py-2.5 font-mono text-xs text-slate-100"><code>{sha256Cmd}</code></pre>
       </div>
 
-      <div>
+      <div class="min-w-0">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-medium text-slate-600">Android APK Signing Certificate</span>
           <button
             type="button"
             onclick={() => copyCommand(apkVerifyCmd)}
-            class="btn btn-ghost btn-xs text-slate-600 hover:text-slate-900"
+            class="btn btn-ghost btn-xs shrink-0 text-slate-600 hover:text-slate-900"
           >
             {copiedCommand === apkVerifyCmd ? 'Copied' : 'Copy'}
           </button>
         </div>
-        <pre class="mt-1.5 overflow-x-auto rounded-lg bg-slate-900 px-3.5 py-2.5 font-mono text-xs text-slate-100"><code>{apkVerifyCmd}</code></pre>
+        <pre class="mt-1.5 max-w-full overflow-x-auto rounded-lg bg-slate-900 px-3.5 py-2.5 font-mono text-xs text-slate-100"><code>{apkVerifyCmd}</code></pre>
       </div>
     </div>
   </div>
