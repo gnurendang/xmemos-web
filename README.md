@@ -1,4 +1,4 @@
-# Xmemos — Official Website (`v1.0.0`)
+# Xmemos — Official Website (`v1.0.1`)
 
 Official landing page and verified multi-platform download portal for **[Xmemos](https://github.com/gnurendang/xmemos)** — privacy-first, 100% offline-first microblogging and knowledge-capture free software with 1:1 Official Memos SQLite compatibility.
 
@@ -10,6 +10,7 @@ Official landing page and verified multi-platform download portal for **[Xmemos]
 
 ## Key Highlights
 
+- **Adaptive Device Showcase:** Automatically displays an **Android smartphone OLED frame** (complete with edge-to-edge Android Status Bar and Gesture Navigation Pill + touch swipe) on mobile screens (`< 768px`) and a **Laptop frame** on desktop (`>= 768px`), powered by a single `<picture>` art-directed carousel with zero wasted image bandwidth.
 - **Zero-JS Static by Default:** Built with Astro 7 (`output: 'static'`), Tailwind CSS v4, DaisyUI v5 (tree-shaken to `button`, `checkbox`, `select`, `table`), and Svelte 5 Runes isolated strictly to `/download`.
 - **Ultra-Low Cloudflare Pages Request Footprint:** Explicit `public/_routes.json` restricts Pages Functions strictly to `/api/*` so 100% of HTML pages, WebP screenshots, and `_astro/*` bundles are served from Cloudflare's free unlimited static CDN (**0 Function invocations**).
 - **4-Platform Download Portal (`/download`):** Automatically detects visitor OS (prioritizing **Android** before **GNU/Linux**, plus **Windows** and **macOS**) and classifies all official Xmemos packages (`.apk`, `.AppImage`, `.flatpak`, `-setup.exe`, `-portable.zip`, `.dmg`) alongside `SHA256SUMS.txt`, `SIGNING-CERT.txt`, and `.apk.idsig` verification artifacts.
@@ -36,7 +37,7 @@ podman compose up
 
 - [`AGENTS.md`](AGENTS.md) — Universal AI Agent rules & non-negotiable invariants
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Modular architecture & component boundaries
-- [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) — Oceanic Sapphire Liquid Glass tokens & anti-AI-slop rules
+- [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) — Oceanic Sapphire Liquid Glass tokens, adaptive hero frame & anti-AI-slop rules
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — Cloudflare Pages (`xmemos.pages.dev` & `xmemos.unix.my.id`), Netlify, Vercel
 - [`docs/EVENT_DRIVEN_RELEASES.md`](docs/EVENT_DRIVEN_RELEASES.md) — 4-layer release sync & GitHub Deploy Hook setup
 - [`docs/SEO.md`](docs/SEO.md) — Canonical URLs, sitemap, Open Graph & JSON-LD structured data

@@ -2,6 +2,17 @@
 
 All notable changes to **Xmemos — Official Website** are documented in this file.
 
+## [1.0.1] - 2026-12-08
+
+### Changed
+- **Adaptive Hero Device Frame (Android Phone `< 768px` / Desktop Laptop `>= 768px`):**
+  - Replaced desktop-only laptop hero rendering on small viewports with a **Single Unified Adaptive Hardware Shell** in `src/components/home/HeroCarousel.astro`.
+  - Below `768px` (`< md`), the hero automatically renders a compact Android smartphone OLED frame (`max-w-[264px] sm:max-w-[284px]`, `rounded-[2.35rem]`, subtle side buttons) with an edge-to-edge **Android Status Bar** (time, punch-hole cutout, Wi-Fi, 4-bar signal, horizontal battery indicator) and **Android Gesture Navigation Bar** (bottom pill handle).
+  - Above `768px` (`md+`), the same component seamlessly renders the minimalist Laptop hardware frame without duplicating DOM nodes or timers.
+  - Added 4 real Xmemos Android screenshots (`xmemos-mobile-{home,review,menu,explore}.webp` and `-sm.webp`, exact `442x908` aspect ratio) paired 1:1 with desktop screens using HTML `<picture>` + `<source media>` art direction for **0 wasted image bandwidth** across viewports.
+  - Added lightweight horizontal touch swipe gesture support (`passive: true`, vertical-scroll guard, `AbortController` cleanup on `astro:before-swap`).
+  - Calibrated hero wave negative margin (`Hero.astro`) and top spacing (`FeatureGrid.astro`) for clean mobile proportions.
+
 ## [1.0.0] - 2026-12-08
 
 ### Added

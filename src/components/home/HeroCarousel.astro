@@ -6,8 +6,10 @@
 interface SlideItem {
   readonly id: string;
   readonly label: string;
-  readonly src: string;
-  readonly srcSmall: string;
+  readonly desktopSrc: string;
+  readonly desktopSrcSmall: string;
+  readonly mobileSrc: string;
+  readonly mobileSrcSmall: string;
   readonly alt: string;
 }
 
@@ -15,86 +17,158 @@ const SLIDES: readonly SlideItem[] = [
   {
     id: 'home',
     label: 'Workspace Home',
-    src: '/images/xmemos-home.webp',
-    srcSmall: '/images/xmemos-home-sm.webp',
-    alt: 'Xmemos desktop workspace showing memo timeline, quick filters, and monthly activity calendar',
-  },
-  {
-    id: 'editor',
-    label: 'New Memo Editor',
-    src: '/images/xmemos-editor.webp',
-    srcSmall: '/images/xmemos-editor-sm.webp',
-    alt: 'Xmemos New Memo editor with Markdown, KaTeX math, visibility selector, and custom timestamp',
-  },
-  {
-    id: 'map',
-    label: 'Interactive Map',
-    src: '/images/xmemos-map.webp',
-    srcSmall: '/images/xmemos-map-sm.webp',
-    alt: 'Xmemos interactive offline vector and OpenStreetMap view with pinned locations and OsmAnd handoff',
+    desktopSrc: '/images/xmemos-home.webp',
+    desktopSrcSmall: '/images/xmemos-home-sm.webp',
+    mobileSrc: '/images/xmemos-mobile-home.webp',
+    mobileSrcSmall: '/images/xmemos-mobile-home-sm.webp',
+    alt: 'Xmemos workspace showing memo timeline, code highlighting, filters, and navigation',
   },
   {
     id: 'review',
     label: 'Daily Review',
-    src: '/images/xmemos-review.webp',
-    srcSmall: '/images/xmemos-review-sm.webp',
+    desktopSrc: '/images/xmemos-review.webp',
+    desktopSrcSmall: '/images/xmemos-review-sm.webp',
+    mobileSrc: '/images/xmemos-mobile-review.webp',
+    mobileSrcSmall: '/images/xmemos-mobile-review-sm.webp',
     alt: 'Xmemos Daily Review monthly calendar and random memo resurfacing view',
+  },
+  {
+    id: 'workspace',
+    label: 'Editor & Navigation',
+    desktopSrc: '/images/xmemos-editor.webp',
+    desktopSrcSmall: '/images/xmemos-editor-sm.webp',
+    mobileSrc: '/images/xmemos-mobile-menu.webp',
+    mobileSrcSmall: '/images/xmemos-mobile-menu-sm.webp',
+    alt: 'Xmemos memo editor and mobile navigation drawer with activity heatmap and tags',
+  },
+  {
+    id: 'explore',
+    label: 'Explore & Map',
+    desktopSrc: '/images/xmemos-map.webp',
+    desktopSrcSmall: '/images/xmemos-map-sm.webp',
+    mobileSrc: '/images/xmemos-mobile-explore.webp',
+    mobileSrcSmall: '/images/xmemos-mobile-explore-sm.webp',
+    alt: 'Xmemos Explore feed and interactive offline vector and OpenStreetMap view',
   },
 ] as const;
 ---
 
 <div
-  class="mx-auto w-full max-w-[430px] sm:max-w-[480px] lg:max-w-[500px]"
+  class="mx-auto w-full max-w-[264px] sm:max-w-[284px] md:max-w-[480px] lg:max-w-[500px]"
   data-xm-carousel
   role="region"
   aria-roledescription="carousel"
   aria-label="Xmemos application screens"
 >
-  <!-- Realistic Minimalist Laptop Hardware Frame (box-shadow instead of heavy GPU filter drop-shadow) -->
+  <!-- Single Unified Adaptive Hardware Frame: Android Smartphone (< md) <-> Laptop (md+) -->
   <div class="relative">
-    <!-- Laptop Lid / Screen Bezel -->
+    <!-- Subtle Android Hardware Side Buttons (Mobile Only, Decorative) -->
+    <span
+      class="pointer-events-none absolute top-20 -right-[2.5px] h-10 w-[2.5px] rounded-r-sm bg-slate-600/80 md:hidden"
+      aria-hidden="true"
+    ></span>
+    <span
+      class="pointer-events-none absolute top-34 -right-[2.5px] h-7 w-[2.5px] rounded-r-sm bg-slate-600/80 md:hidden"
+      aria-hidden="true"
+    ></span>
+
+    <!-- Device Bezel: OLED Android Phone Shell on Mobile, Minimalist Laptop Lid on Desktop -->
     <div
-      class="relative overflow-hidden rounded-t-[14px] border-x-[7px] border-t-[14px] border-b-[7px] border-[#11151d] bg-[#090b10] shadow-[0_22px_40px_-14px_rgba(6,40,122,0.42)] ring-1 ring-white/15 sm:rounded-t-[16px] sm:border-x-[9px] sm:border-t-[16px] sm:border-b-[8px]"
+      class="relative overflow-hidden rounded-[2.35rem] border-[8px] border-[#0e1117] bg-[#000000] shadow-[0_24px_44px_-12px_rgba(6,40,122,0.45)] ring-1 ring-white/15 md:rounded-t-[16px] md:rounded-b-none md:border-x-[9px] md:border-t-[16px] md:border-b-[8px] md:border-[#11151d] md:bg-[#090b10]"
     >
-      <!-- Subtle Centered Webcam Dot -->
+      <!-- Desktop Laptop Centered Webcam Dot (Desktop Only) -->
       <span
-        class="pointer-events-none absolute -top-[10px] left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-slate-600/80 ring-1 ring-slate-800 sm:-top-[11px]"
+        class="pointer-events-none absolute -top-[11px] left-1/2 hidden h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-slate-600/80 ring-1 ring-slate-800 md:block"
         aria-hidden="true"
       ></span>
 
-      <!-- Sliding App Viewport -->
+      <!-- Android Edge-to-Edge Status Bar (Mobile Only, Matches OLED #000000 App Surface) -->
+      <div
+        class="relative flex h-7 w-full items-center justify-between bg-[#000000] px-4 text-white/95 select-none md:hidden"
+        aria-hidden="true"
+      >
+        <span class="text-[11px] leading-none font-semibold tracking-tight tabular-nums">12:58</span>
+
+        <!-- Android Front Camera Punch-Hole Cutout -->
+        <span class="h-3 w-3 rounded-full bg-[#0b0e14] ring-1 ring-white/15"></span>
+
+        <!-- Android System Status Icons: Wi-Fi, Signal & Horizontal Battery -->
+        <div class="flex items-center gap-1.5">
+          <!-- Wi-Fi Icon -->
+          <svg class="h-3 w-3 text-white/90" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 18.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm-4.95-2.65a7 7 0 0 1 9.9 0l-1.42 1.42a5 5 0 0 0-7.06 0l-1.42-1.42Zm-3.54-3.54a12 12 0 0 1 16.98 0l-1.41 1.42a10 10 0 0 0-14.16 0l-1.41-1.42ZM12 4.5c4.76 0 9.08 1.9 12.24 4.98l-1.42 1.42A15.2 15.2 0 0 0 12 6.5c-4.24 0-8.08 1.7-10.82 4.4L-.24 9.48A17.2 17.2 0 0 1 12 4.5Z" />
+          </svg>
+          <!-- 4-Bar Cellular Signal -->
+          <svg class="h-3 w-3 text-white/90" viewBox="0 0 20 20" fill="currentColor">
+            <rect x="2" y="13" width="2.6" height="5" rx="0.8" />
+            <rect x="6.5" y="10" width="2.6" height="8" rx="0.8" />
+            <rect x="11" y="7" width="2.6" height="11" rx="0.8" />
+            <rect x="15.5" y="3.5" width="2.6" height="14.5" rx="0.8" opacity="0.45" />
+          </svg>
+          <!-- Android Battery Capsule (77%) -->
+          <span class="inline-flex items-center">
+            <span class="relative inline-flex h-[13px] w-[22px] items-center justify-center rounded-[3.5px] border border-white/75 px-0.5">
+              <span class="absolute inset-y-[1.5px] left-[1.5px] w-[72%] rounded-[2px] bg-white"></span>
+              <span class="relative z-10 text-[8px] leading-none font-bold tracking-tighter text-[#090b10] tabular-nums">77</span>
+            </span>
+            <span class="ml-[1px] h-[5px] w-[1.5px] rounded-r-xs bg-white/75"></span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Sliding App Viewport (Exact 1:1 Aspect Ratio for Mobile 442x908 & Desktop 1680x1012) -->
       <div
         data-xm-track
-        class="flex aspect-[1680/1012] w-full will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        class="flex aspect-[442/908] w-full will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:aspect-[1680/1012]"
       >
         {
           SLIDES.map((slide, idx) => (
             <div class="w-full shrink-0" aria-label={`${idx + 1} of ${SLIDES.length}: ${slide.label}`}>
-              <img
-                src={slide.src}
-                srcset={`${slide.srcSmall} 840w, ${slide.src} 1440w`}
-                sizes="(max-width: 640px) 88vw, 500px"
-                width="1440"
-                height="867"
-                alt={slide.alt}
-                loading={idx === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-                fetchpriority={idx === 0 ? 'high' : 'auto'}
-                class="block h-full w-full object-cover"
-              />
+              <picture class="block h-full w-full">
+                <source
+                  media="(max-width: 767px)"
+                  srcset={`${slide.mobileSrcSmall} 390w, ${slide.mobileSrc} 720w`}
+                  sizes="284px"
+                  type="image/webp"
+                />
+                <source
+                  media="(min-width: 768px)"
+                  srcset={`${slide.desktopSrcSmall} 840w, ${slide.desktopSrc} 1440w`}
+                  sizes="500px"
+                  type="image/webp"
+                />
+                <img
+                  src={slide.desktopSrc}
+                  width="1440"
+                  height="867"
+                  alt={slide.alt}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  fetchpriority={idx === 0 ? 'high' : 'auto'}
+                  class="block h-full w-full object-cover object-top"
+                />
+              </picture>
             </div>
           ))
         }
       </div>
+
+      <!-- Android Edge-to-Edge Gesture Navigation Bar (Mobile Only) -->
+      <div
+        class="flex h-4 w-full items-center justify-center bg-[#000000] pb-0.5 md:hidden"
+        aria-hidden="true"
+      >
+        <span class="h-[3.5px] w-24 rounded-full bg-white/75"></span>
+      </div>
     </div>
 
-    <!-- Laptop Machined Aluminum Base / Keyboard Deck Lip -->
+    <!-- Desktop Laptop Machined Aluminum Base / Keyboard Deck Lip (Desktop Only) -->
     <div
-      class="relative -mx-[4.5%] h-3 rounded-b-[12px] bg-gradient-to-b from-[#d6dde6] via-[#a3b0c0] to-[#64748b] shadow-[0_14px_24px_-10px_rgba(15,23,42,0.38),inset_0_1px_0_rgba(255,255,255,0.75)] sm:h-3.5"
+      class="relative -mx-[4.5%] hidden h-3.5 rounded-b-[12px] bg-gradient-to-b from-[#d6dde6] via-[#a3b0c0] to-[#64748b] shadow-[0_14px_24px_-10px_rgba(15,23,42,0.38),inset_0_1px_0_rgba(255,255,255,0.75)] md:block"
       aria-hidden="true"
     >
       <!-- Centered Thumb-Notch Indentation -->
-      <div class="mx-auto h-1 w-14 rounded-b-md bg-slate-500/60 sm:h-1.5 sm:w-16"></div>
+      <div class="mx-auto h-1.5 w-16 rounded-b-md bg-slate-500/60"></div>
     </div>
   </div>
 
@@ -184,6 +258,37 @@ const SLIDES: readonly SlideItem[] = [
         { signal },
       );
     });
+
+    // Lightweight horizontal touch swipe on mobile (preserves vertical page scrolling)
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    carousel.addEventListener(
+      'touchstart',
+      (e) => {
+        const touch = e.changedTouches[0];
+        if (!touch) return;
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+        stopCarouselAuto();
+      },
+      { signal, passive: true },
+    );
+
+    carousel.addEventListener(
+      'touchend',
+      (e) => {
+        const touch = e.changedTouches[0];
+        if (!touch) return;
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          goTo(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+        }
+        startAuto();
+      },
+      { signal, passive: true },
+    );
 
     carousel.addEventListener('mouseenter', stopCarouselAuto, { signal });
     carousel.addEventListener('mouseleave', startAuto, { signal });
