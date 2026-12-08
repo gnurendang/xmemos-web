@@ -158,7 +158,7 @@
       writeCachedReleases(data);
     }
 
-    // 2. Silently revalidate in background if active data is older than 3 minutes or came from snapshot/error.
+    // 2. Silently revalidate in background if active data is older than 2 minutes or came from snapshot/error.
     const revalidateIfStale = (): void => {
       const needsSync =
         data.status === 'error' ||
@@ -177,9 +177,18 @@
       }
     };
 
+    // Handle Android Chrome/Brave bfcache restore where onMount() does not re-run.
+    const onPageShow = (event: PageTransitionEvent): void => {
+      if (event.persisted) {
+        revalidateIfStale();
+      }
+    };
+
     document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pageshow', onPageShow);
     return () => {
       document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('pageshow', onPageShow);
     };
   });
 </script>

@@ -154,7 +154,7 @@ describe('Safe GFM Release Notes Renderer', () => {
   });
 });
 
-describe('GitHub Releases Client, 3-Minute SWR Cache & Snapshot Fallback', () => {
+describe('GitHub Releases Client, 2-Minute SWR Cache & Snapshot Fallback', () => {
   it('handles 0 published releases cleanly as status "empty"', async () => {
     const mockFetch: typeof fetch = async () =>
       new Response(JSON.stringify([]), { status: 200, headers: { 'Content-Type': 'application/json' } });
@@ -202,12 +202,12 @@ describe('GitHub Releases Client, 3-Minute SWR Cache & Snapshot Fallback', () =>
     assert.equal(normalized[0]?.totalDownloads, 42);
   });
 
-  it('evaluates 3-minute background revalidation window accurately', () => {
+  it('evaluates 2-minute background revalidation window accurately', () => {
     const now = Date.parse('2026-12-08T00:00:00Z');
     const fresh = new Date(now - 60 * 1000).toISOString();
     const stale = new Date(now - CLIENT_FRESH_TTL_MS - 1000).toISOString();
 
-    assert.equal(CLIENT_FRESH_TTL_MS, 180_000);
+    assert.equal(CLIENT_FRESH_TTL_MS, 120_000);
     assert.equal(shouldBackgroundRevalidate(fresh, now), false);
     assert.equal(shouldBackgroundRevalidate(stale, now), true);
     assert.equal(shouldBackgroundRevalidate(undefined, now), true);
@@ -267,6 +267,7 @@ describe('GitHub Releases Client, 3-Minute SWR Cache & Snapshot Fallback', () =>
     assert.ok(snap.releases.length >= 1);
     const latest = snap.releases[0];
     assert.ok(latest);
+    assert.equal(latest.tagName, 'v1.0.5');
     const osSet = new Set(latest.assets.map((a) => a.os));
     assert.equal(osSet.has('android'), true);
     assert.equal(osSet.has('linux'), true);

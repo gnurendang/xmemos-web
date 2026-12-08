@@ -2,6 +2,15 @@
 
 All notable changes to **Xmemos — Official Website** are documented in this file.
 
+## [1.0.3] - 2026-12-08
+
+### Fixed
+- **Stale Release Cache on Android Mobile Browsers (`/download` & `/api/releases`):**
+  - Separated browser HTTP caching (`Cache-Control: no-cache, max-age=0, must-revalidate`) from Cloudflare Edge CDN caching (`Cloudflare-CDN-Cache-Control: public, max-age=120`, `CDN-Cache-Control: public, max-age=120`) in `functions/api/releases.ts` (and `netlify/functions/releases.ts`), eliminating the 24-hour `stale-while-revalidate=86400` browser Disk Cache stale loop while keeping Cloudflare Edge CDN hits at 0 Function invocations for 2 minutes.
+  - Bumped client `localStorage` cache key to `xm_gh_releases_v2`, aligned `CLIENT_FRESH_TTL_MS` to 2 minutes (`120_000` ms), and passed `cache: 'no-store'` on `fetchReleasesSmart()` so Android browsers bypass stale local HTTP Disk Cache entries immediately.
+  - Upgraded `ReleaseExplorer` hydration on `src/pages/download.astro` from `client:idle` to `client:load` and added a `pageshow` (`event.persisted`) listener in `ReleaseExplorer.svelte` to revalidate after Android bfcache restores.
+  - Updated `src/data/releases-snapshot.json` with live verified `v1.0.5` release assets.
+
 ## [1.0.2] - 2026-12-08
 
 ### Fixed

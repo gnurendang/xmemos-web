@@ -12,7 +12,7 @@ interface IsolateCacheEntry {
   readonly expiresAt: number;
 }
 
-const ISOLATE_TTL_MS = 180 * 1000;
+const ISOLATE_TTL_MS = 120 * 1000;
 const UPSTREAM_TIMEOUT_MS = 7000;
 
 let isolateCache: IsolateCacheEntry | null = null;
@@ -21,11 +21,12 @@ function buildJsonResponse(
   result: ReleaseFetchResult,
   cacheStatus: 'HIT' | 'STALE' | 'MISS',
   etag?: string | null,
+  noStore = false,
 ): Response {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': 'public, max-age=120, stale-while-revalidate=86400',
-    'Netlify-CDN-Cache-Control': 'public, s-maxage=180, stale-while-revalidate=86400',
+    'Cache-Control': noStore ? 'no-store' : 'no-cache, max-age=0, must-revalidate',
+    'Netlify-CDN-Cache-Control': noStore ? 'no-store' : 'public, s-maxage=120',
     'X-XM-Cache': cacheStatus,
   };
   if (etag) {
@@ -79,12 +80,12 @@ export default async function handler(request: Request): Promise<Response> {
         etag: isolateCache.etag,
         expiresAt: Date.now() + ISOLATE_TTL_MS,
       };
-      return buildJsonResponse(refreshed, 'HIT', isolateCache.etag);
+      return buildJsonResponse(refreshed, 'HIT', isolateCache.etag, forceRefresh);
     }
 
     if (!upstream.ok) {
       if (isolateCache) {
-        return buildJsonResponse(isolateCache.result, 'STALE', isolateCache.etag);
+        return buildJsonResponse(isolateCache.result, 'STALE', isolateCache.etag, forceRefresh);
       }
       return new Response(
         JSON.stringify({ status: 'error', errorMessage: `Upstream HTTP ${upstream.status}` }),
@@ -95,7 +96,7 @@ export default async function handler(request: Request): Promise<Response> {
     const raw = (await upstream.json()) as unknown;
     if (!Array.isArray(raw)) {
       if (isolateCache) {
-        return buildJsonResponse(isolateCache.result, 'STALE', isolateCache.etag);
+        return buildJsonResponse(isolateCache.result, 'STALE', isolateCache.etag, forceRefresh);
       }
       return new Response(
         JSON.stringify({ status: 'error', errorMessage: 'Invalid upstream payload' }),
@@ -119,10 +120,10 @@ export default async function handler(request: Request): Promise<Response> {
       expiresAt: Date.now() + ISOLATE_TTL_MS,
     };
 
-    return buildJsonResponse(result, 'MISS', etag);
+    return buildJsonResponse(result, 'MISS', etag, forceRefresh);
   } catch {
     if (isolateCache) {
-      return buildJsonResponse(isolateCache.result, 'STALE', isolateCache.etag);
+      return buildJsonResponse(isolateCache.result, 'STALE', isolateCache.etag, forceRefresh);
     }
     return new Response(
       JSON.stringify({ status: 'error', errorMessage: 'Upstream GitHub API unreachable' }),

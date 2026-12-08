@@ -1,4 +1,4 @@
-# Xmemos — Official Website (`v1.0.2`)
+# Xmemos — Official Website (`v1.0.3`)
 
 Official landing page and verified multi-platform download portal for **[Xmemos](https://github.com/gnurendang/xmemos)** — privacy-first, 100% offline-first microblogging and knowledge-capture free software with 1:1 Official Memos SQLite compatibility.
 
@@ -14,7 +14,7 @@ Official landing page and verified multi-platform download portal for **[Xmemos]
 - **Zero-JS Static by Default:** Built with Astro 7 (`output: 'static'`), Tailwind CSS v4, DaisyUI v5 (tree-shaken to `button`, `checkbox`, `select`, `table`), and Svelte 5 Runes isolated strictly to `/download`.
 - **Ultra-Low Cloudflare Pages Request Footprint:** Explicit `public/_routes.json` restricts Pages Functions strictly to `/api/*` so 100% of HTML pages, WebP screenshots, and `_astro/*` bundles are served from Cloudflare's free unlimited static CDN (**0 Function invocations**).
 - **4-Platform Download Portal (`/download`):** Automatically detects visitor OS (prioritizing **Android** before **GNU/Linux**, plus **Windows** and **macOS**) and classifies all official Xmemos packages (`.apk`, `.AppImage`, `.flatpak`, `-setup.exe`, `-portable.zip`, `.dmg`) alongside `SHA256SUMS.txt`, `SIGNING-CERT.txt`, and `.apk.idsig` verification artifacts.
-- **4-Layer Event-Driven Release Sync:** SSG build-time fetch + verified `releases-snapshot.json` fallback + 3-minute Edge-cached `/api/releases` with conditional ETag `304` + 3-minute `localStorage` SWR.
+- **4-Layer Event-Driven Release Sync:** SSG build-time fetch + verified `releases-snapshot.json` fallback + 2-minute Edge-cached `/api/releases` with conditional ETag `304` + 2-minute `localStorage` SWR.
 - **Privacy-First:** Zero cookies, zero third-party trackers, strict CSP headers, and optional anonymous daily aggregate counters on Neon PostgreSQL that honor Do Not Track (DNT) and Global Privacy Control (GPC).
 
 ## Quick Start

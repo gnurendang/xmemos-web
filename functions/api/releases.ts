@@ -21,9 +21,12 @@ interface IsolateCacheEntry {
   readonly expiresAt: number;
 }
 
-const ISOLATE_TTL_MS = 180 * 1000; // 3-minute edge isolate TTL to conserve Cloudflare Pages Function quota
+const ISOLATE_TTL_MS = 120 * 1000; // 2-minute edge isolate TTL (0 quota cost on GitHub 304)
 const UPSTREAM_TIMEOUT_MS = 7000;
-const CACHE_CONTROL_HEADER = 'public, max-age=120, s-maxage=180, stale-while-revalidate=86400';
+
+// Separate Browser Cache (never serve stale 24h Disk Cache on Android) from Cloudflare Edge CDN Cache (2 min HIT).
+const BROWSER_CACHE_CONTROL = 'no-cache, max-age=0, must-revalidate';
+const EDGE_CDN_CACHE_CONTROL = 'public, max-age=120';
 
 // In-isolate memory cache guarantees fast hits even on *.pages.dev subdomains where caches.default may be bypassed.
 let isolateCache: IsolateCacheEntry | null = null;
@@ -41,10 +44,13 @@ function buildJsonResponse(
   result: ReleaseFetchResult,
   cacheStatus: 'HIT' | 'STALE' | 'MISS',
   etag?: string | null,
+  noStore = false,
 ): Response {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': CACHE_CONTROL_HEADER,
+    'Cache-Control': noStore ? 'no-store' : BROWSER_CACHE_CONTROL,
+    'Cloudflare-CDN-Cache-Control': noStore ? 'no-store' : EDGE_CDN_CACHE_CONTROL,
+    'CDN-Cache-Control': noStore ? 'no-store' : EDGE_CDN_CACHE_CONTROL,
     'X-XM-Cache': cacheStatus,
   };
   if (etag) {
@@ -74,6 +80,9 @@ export async function onRequestGet(context: CloudflarePagesContext): Promise<Res
       const cachedRes = await edgeCache.match(cacheKey);
       if (cachedRes) {
         const cloned = new Response(cachedRes.body, cachedRes);
+        cloned.headers.set('Cache-Control', BROWSER_CACHE_CONTROL);
+        cloned.headers.set('Cloudflare-CDN-Cache-Control', EDGE_CDN_CACHE_CONTROL);
+        cloned.headers.set('CDN-Cache-Control', EDGE_CDN_CACHE_CONTROL);
         cloned.headers.set('X-XM-Cache', 'HIT');
         return cloned;
       }
@@ -117,17 +126,19 @@ export async function onRequestGet(context: CloudflarePagesContext): Promise<Res
         etag: isolateCache.etag,
         expiresAt: Date.now() + ISOLATE_TTL_MS,
       };
-      const response = buildJsonResponse(refreshed, 'HIT', isolateCache.etag);
+      const cacheableRes = buildJsonResponse(refreshed, 'HIT', isolateCache.etag, false);
       if (edgeCache) {
-        const putOp = edgeCache.put(cacheKey, response.clone()).catch(() => undefined);
+        const putOp = edgeCache.put(cacheKey, cacheableRes.clone()).catch(() => undefined);
         if (waitUntil) waitUntil(putOp);
       }
-      return response;
+      return forceRefresh
+        ? buildJsonResponse(refreshed, 'HIT', isolateCache.etag, true)
+        : cacheableRes;
     }
 
     if (!upstream.ok) {
       if (isolateCache) {
-        return buildJsonResponse(isolateCache.result, 'STALE', isolateCache.etag);
+        return buildJsonResponse(isolateCache.result, 'STALE', isolateCache.etag, forceRefresh);
       }
       return new Response(
         JSON.stringify({ status: 'error', errorMessage: `Upstream HTTP ${upstream.status}` }),
@@ -144,7 +155,7 @@ export async function onRequestGet(context: CloudflarePagesContext): Promise<Res
     const raw = (await upstream.json()) as unknown;
     if (!Array.isArray(raw)) {
       if (isolateCache) {
-        return buildJsonResponse(isolateCache.result, 'STALE', isolateCache.etag);
+        return buildJsonResponse(isolateCache.result, 'STALE', isolateCache.etag, forceRefresh);
       }
       return new Response(
         JSON.stringify({ status: 'error', errorMessage: 'Invalid upstream payload' }),
@@ -174,16 +185,16 @@ export async function onRequestGet(context: CloudflarePagesContext): Promise<Res
       expiresAt: Date.now() + ISOLATE_TTL_MS,
     };
 
-    const response = buildJsonResponse(result, 'MISS', etag);
+    const cacheableRes = buildJsonResponse(result, 'MISS', etag, false);
     if (edgeCache) {
-      const putOp = edgeCache.put(cacheKey, response.clone()).catch(() => undefined);
+      const putOp = edgeCache.put(cacheKey, cacheableRes.clone()).catch(() => undefined);
       if (waitUntil) waitUntil(putOp);
     }
 
-    return response;
+    return forceRefresh ? buildJsonResponse(result, 'MISS', etag, true) : cacheableRes;
   } catch {
     if (isolateCache) {
-      return buildJsonResponse(isolateCache.result, 'STALE', isolateCache.etag);
+      return buildJsonResponse(isolateCache.result, 'STALE', isolateCache.etag, forceRefresh);
     }
     return new Response(
       JSON.stringify({ status: 'error', errorMessage: 'Upstream GitHub API unreachable' }),

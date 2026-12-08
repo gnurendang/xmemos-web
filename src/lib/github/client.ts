@@ -16,8 +16,8 @@ export const GITHUB_REPO = 'xmemos';
 export const GITHUB_RELEASES_API = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases?per_page=20`;
 export const EDGE_RELEASES_ENDPOINT = '/api/releases';
 
-const CACHE_KEY = 'xm_gh_releases_v1';
-export const CLIENT_FRESH_TTL_MS = 180 * 1000; // 3-minute fresh window to conserve Cloudflare Pages Function quota
+const CACHE_KEY = 'xm_gh_releases_v2';
+export const CLIENT_FRESH_TTL_MS = 120 * 1000; // 2-minute fresh window aligned with Cloudflare Edge CDN TTL
 export const CLIENT_MAX_STALE_MS = 7 * 24 * 60 * 60 * 1000; // 7-day offline/error backup
 
 interface CachedPayload {
@@ -169,9 +169,9 @@ function isValidEdgeReleasePayload(value: unknown): value is ReleaseFetchResult 
 /**
  * Smart browser-first fetcher:
  * 1. Returns fresh localStorage cache immediately unless `forceRefresh` is true.
- * 2. Queries same-origin `/api/releases` (Cloudflare / Netlify Edge cached with server GITHUB_TOKEN).
- * 3. Falls back cleanly to direct GitHub Releases API (with ETag) only if `/api/releases` is unavailable
- *    (such as local `pnpm dev` without edge functions).
+ * 2. Queries same-origin `/api/releases` with `cache: 'no-store'` to bypass stale browser HTTP Disk Cache
+ *    while still benefiting from Cloudflare Edge CDN caching (`Cloudflare-CDN-Cache-Control: public, max-age=120`).
+ * 3. Falls back cleanly to direct GitHub Releases API (with ETag) only if `/api/releases` is unavailable.
  */
 export async function fetchReleasesSmart(
   options: FetchReleasesOptions = {},
@@ -199,6 +199,7 @@ export async function fetchReleasesSmart(
 
     try {
       const response = await fetchFn(edgeUrl, {
+        cache: 'no-store',
         headers: { Accept: 'application/json' },
         signal: controller.signal,
       });
@@ -263,6 +264,7 @@ export async function fetchGitHubReleases(
 
   try {
     const response = await fetchFn(GITHUB_RELEASES_API, {
+      cache: isBrowser ? 'no-store' : undefined,
       headers,
       signal: controller.signal,
     });

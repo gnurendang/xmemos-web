@@ -1,5 +1,179 @@
 [
   {
+    "id": 473254108,
+    "tag_name": "v1.0.5",
+    "name": "Xmemos v1.0.5",
+    "body": "## Xmemos v1.0.5\n\nPrivacy-first, 100% offline microblogging and knowledge-capture app with 1:1 Official FOSS Memos SQLite compatibility.\n\n## Changelog\n### Fixed\n- **Android Kotlin Release Build (`:tauri-plugin-xmemos-storage:compileReleaseKotlin`)**: Fixed 11 `Unresolved reference` compiler errors in `XmemosMemoWidgetProvider.kt` (`updateWidgetsForMemoContent`) by declaring canonical `SharedPreferences` key constants (`KEY_*_PREFIX`, `DEFAULT_COLOR`) in `companion object`, unifying all key usages, guarding `getAppWidgetIds()` with `runCatching`, reflecting `pinned` status in the widget badge, and calling the real `buildRemoteViews()` method.\n- **Android Live Widget & Shortcut Parity**: Extended `@Command fun syncMemoWidget` in `XmemosStoragePlugin.kt` to also refresh pinned/dynamic Home-Screen shortcuts when memos are edited or pinned.\n- **GitHub Actions Android Workflow Hardening**: Made Gradle/ProGuard patching in `.github/workflows/android-release.yml` idempotent with `grep -q` guards and cleaned up script indentation.\n- **AI Agent Guardrails**: Added Android Kotlin symbol verification rules and unified cache ceiling documentation in `AGENTS.md`.\n\n### Multi-Platform Offline Packages\n| Platform | Package | Notes |\n| :--- | :--- | :--- |\n| **Android** (API 24–36) | `Xmemos-v1.0.5-android-*-release.apk` | Deterministic v2/v3 signed APK, GMS-free, Android-adaptive build |\n| **GNU/Linux (AppImage)** | `Xmemos-v1.0.5-linux-{x86_64,aarch64}.AppImage` | Built on Ubuntu 22.04 (`glibc 2.35`), stripped & lean (`bundleMediaFramework: false`); run `chmod +x` & execute offline |\n| **GNU/Linux (Flatpak)** | `Xmemos-v1.0.5-linux-{x86_64,aarch64}.flatpak` | Sandboxed GNOME 51 offline bundle (`flatpak install --user ...`), Portal file dialogs |\n| **Windows 10/11 (Installer)** | `Xmemos-v1.0.5-windows-x64-setup.exe` | 100% offline lean NSIS LZMA installer (~5–6 MB, `webviewInstallMode: skip`, zero network calls; uses OS-preinstalled Windows 10/11 WebView2 Runtime) |\n| **Windows 10/11 (Portable)** | `Xmemos-v1.0.5-windows-x64-portable.zip` | Extract & run `Xmemos.exe`; self-contained `./data/` storage via `portable.flag` |\n| **macOS 12+** | `Xmemos-v1.0.5-macos-{arm64,x64}.dmg` | Native Apple Silicon (`arm64`) & Intel (`x64`) disk images |\n\n### Build Metadata\n| Field | Value |\n| :--- | :--- |\n| App Version | `v1.0.5` |\n| Git Commit | `39948ab891e1077cbe7e6a8c21dab10816a00129` |\n| SOURCE_DATE_EPOCH | `1796704742` |\n| Adaptive Build Targets | `android` (APK) / `desktop` (GNU/Linux, Windows, macOS) |\n| Reproducible Builds | `true` (deterministic timestamps, remapped Rust paths, v2/v3 APK sig) |\n| Supply Chain Security | SLSA Build Provenance (`actions/attest-build-provenance@v4`), explicit secret isolation |\n| License | `AGPL-3.0-or-later` |\n\n### SHA-256 Checksums\n```text\n87b8422c9c3aa582d7d5a295f8ec21269e0ea0b93b7ed47bdac9ad6b78579565  Xmemos-v1.0.5-android-arm64-v8a-release.apk\n8273b053fb6bb331b7444d74decb9d3c812c66df28bb6e596e88d621690c5573  Xmemos-v1.0.5-android-arm64-v8a-release.apk.idsig\n5d756b3735e0ffbbfd8106eefba5107ed9afd7a9fe88d803e4ca39d21cd25230  Xmemos-v1.0.5-android-armeabi-v7a-release.apk\n3718612494d3c83ef472aaa063f76dde964a518542c37e149e35cb4732c8a097  Xmemos-v1.0.5-android-armeabi-v7a-release.apk.idsig\nfaa0869b3fa94380c38a5117d9b1c43bacc117feaaba22f1a7f0c03ce1c4d72c  Xmemos-v1.0.5-android-universal-release.apk\nb11596df40dfa0522c3dd48b040ba2c4d22b7fb51e9613764a6b59946f4e18d6  Xmemos-v1.0.5-android-universal-release.apk.idsig\n571e67c6fdda9ddcc70e29f815d26d7cf92abfa5d08534e3e8802ffabf6499ab  Xmemos-v1.0.5-android-x86_64-release.apk\n0091cf8ad4c051b874a5624a07b3740e15fabbac1104e10521f2f6f347d678f2  Xmemos-v1.0.5-android-x86_64-release.apk.idsig\n784e2b498478ff44f99d94192f45f044daab11632503dcf1d8dc646ac96b6877  Xmemos-v1.0.5-linux-aarch64.AppImage\n58ef12a93d61e1900a7dc78999210f8d4e510a3c18d810a11122b10e9a4e0829  Xmemos-v1.0.5-linux-aarch64.flatpak\n2b8c41355ba607df09b0f2d6fb0ae6b4961035d1f85510e3f87891b41dce9637  Xmemos-v1.0.5-linux-x86_64.AppImage\ncefa90ae2284c0f42a50a5981f09bda4a35e576ac8409cb9514c63edfb2dca74  Xmemos-v1.0.5-linux-x86_64.flatpak\na3379fd444b7f84f457ca8405893d53a4ed2a4448e4fdc5f25263bf2774473e7  Xmemos-v1.0.5-macos-arm64.dmg\ncf5339caf0bc93a1729a26cc7b3e98f8f9ffb96d6e1007f037ecdc88cf841d82  Xmemos-v1.0.5-macos-x64.dmg\n716fd3373ad57f418cf55d80f8ed7e8fd33053e7fe9a2b7cd58752e2a2d4ad5f  Xmemos-v1.0.5-windows-x64-portable.zip\nb7190ed024ece9c3e9e07b785592e7862079cb8bb6eeda419a675d4e8e1d5c68  Xmemos-v1.0.5-windows-x64-setup.exe\n```\n\n### APK Signing Certificate Fingerprints\n```text\nVerifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: CN=Xmemos Release, O=Xmemos, C=ID\nSigner #1 certificate SHA-256 digest: 161cc75ab5d94a067d1cf4399f67d404369b27e195d039fe8da213bfdde05f4e\nSigner #1 certificate SHA-1 digest: 5b3cf7dcfcf42ecb9973b94300fe8220210b15b9\nSigner #1 certificate MD5 digest: da773d3a1c166c4dd76fd652e164c720\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 4096\nSigner #1 public key SHA-256 digest: a5362fc1cbe7c074b6c6f814e8536666e6b4ad6595abcc014935c156502262bf\nSigner #1 public key SHA-1 digest: f75a1efc408a9b012b422080647c02eda07fe581\nSigner #1 public key MD5 digest: 3f193bb5c780d22b9d66d104e4e75821\n```\n\n### Verification Instructions\n```bash\n# Verify SHA-256 integrity of any downloaded file\nsha256sum -c --ignore-missing Xmemos-v1.0.5-SHA256SUMS.txt\n\n# Verify Android APK signature (if downloaded)\napksigner verify --verbose --print-certs Xmemos-v1.0.5-android-arm64-v8a-release.apk\n\n# Verify GitHub SLSA Build Provenance attestation (public repo)\ngh attestation verify Xmemos-v1.0.5-linux-x86_64.AppImage --repo gnurendang/xmemos\n```\n",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-08T04:56:03Z",
+    "html_url": "https://github.com/gnurendang/xmemos/releases/tag/v1.0.5",
+    "assets": [
+      {
+        "id": 848808200,
+        "name": "Xmemos-v1.0.5-android-arm64-v8a-release.apk",
+        "size": 13096392,
+        "download_count": 3,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-android-arm64-v8a-release.apk",
+        "content_type": "application/vnd.android.package-archive",
+        "updated_at": "2026-12-08T04:55:36Z"
+      },
+      {
+        "id": 848808268,
+        "name": "Xmemos-v1.0.5-android-arm64-v8a-release.apk.idsig",
+        "size": 109011,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-android-arm64-v8a-release.apk.idsig",
+        "content_type": "application/octet-stream",
+        "updated_at": "2026-12-08T04:55:37Z"
+      },
+      {
+        "id": 848808329,
+        "name": "Xmemos-v1.0.5-android-armeabi-v7a-release.apk",
+        "size": 10352074,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-android-armeabi-v7a-release.apk",
+        "content_type": "application/vnd.android.package-archive",
+        "updated_at": "2026-12-08T04:55:39Z"
+      },
+      {
+        "id": 848808394,
+        "name": "Xmemos-v1.0.5-android-armeabi-v7a-release.apk.idsig",
+        "size": 88531,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-android-armeabi-v7a-release.apk.idsig",
+        "content_type": "application/octet-stream",
+        "updated_at": "2026-12-08T04:55:40Z"
+      },
+      {
+        "id": 848808441,
+        "name": "Xmemos-v1.0.5-android-universal-release.apk",
+        "size": 42608293,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-android-universal-release.apk",
+        "content_type": "application/vnd.android.package-archive",
+        "updated_at": "2026-12-08T04:55:42Z"
+      },
+      {
+        "id": 848808504,
+        "name": "Xmemos-v1.0.5-android-universal-release.apk.idsig",
+        "size": 342483,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-android-universal-release.apk.idsig",
+        "content_type": "application/octet-stream",
+        "updated_at": "2026-12-08T04:55:43Z"
+      },
+      {
+        "id": 848808546,
+        "name": "Xmemos-v1.0.5-android-x86_64-release.apk",
+        "size": 13886917,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-android-x86_64-release.apk",
+        "content_type": "application/vnd.android.package-archive",
+        "updated_at": "2026-12-08T04:55:45Z"
+      },
+      {
+        "id": 848808629,
+        "name": "Xmemos-v1.0.5-android-x86_64-release.apk.idsig",
+        "size": 117203,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-android-x86_64-release.apk.idsig",
+        "content_type": "application/octet-stream",
+        "updated_at": "2026-12-08T04:55:46Z"
+      },
+      {
+        "id": 848808679,
+        "name": "Xmemos-v1.0.5-linux-aarch64.AppImage",
+        "size": 81807880,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-linux-aarch64.AppImage",
+        "content_type": "application/vnd.appimage",
+        "updated_at": "2026-12-08T04:55:50Z"
+      },
+      {
+        "id": 848808822,
+        "name": "Xmemos-v1.0.5-linux-aarch64.flatpak",
+        "size": 4201552,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-linux-aarch64.flatpak",
+        "content_type": "application/vnd.flatpak",
+        "updated_at": "2026-12-08T04:55:51Z"
+      },
+      {
+        "id": 848808875,
+        "name": "Xmemos-v1.0.5-linux-x86_64.AppImage",
+        "size": 83745272,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-linux-x86_64.AppImage",
+        "content_type": "application/vnd.appimage",
+        "updated_at": "2026-12-08T04:55:55Z"
+      },
+      {
+        "id": 848808999,
+        "name": "Xmemos-v1.0.5-linux-x86_64.flatpak",
+        "size": 4462016,
+        "download_count": 2,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-linux-x86_64.flatpak",
+        "content_type": "application/vnd.flatpak",
+        "updated_at": "2026-12-08T04:55:56Z"
+      },
+      {
+        "id": 848809058,
+        "name": "Xmemos-v1.0.5-macos-arm64.dmg",
+        "size": 5735380,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-macos-arm64.dmg",
+        "content_type": "application/x-apple-diskimage",
+        "updated_at": "2026-12-08T04:55:57Z"
+      },
+      {
+        "id": 848809098,
+        "name": "Xmemos-v1.0.5-macos-x64.dmg",
+        "size": 6024146,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-macos-x64.dmg",
+        "content_type": "application/x-apple-diskimage",
+        "updated_at": "2026-12-08T04:55:59Z"
+      },
+      {
+        "id": 848808086,
+        "name": "Xmemos-v1.0.5-SHA256SUMS.txt",
+        "size": 1707,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8",
+        "updated_at": "2026-12-08T04:55:34Z"
+      },
+      {
+        "id": 848808142,
+        "name": "Xmemos-v1.0.5-SIGNING-CERT.txt",
+        "size": 954,
+        "download_count": 0,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-SIGNING-CERT.txt",
+        "content_type": "text/plain; charset=utf-8",
+        "updated_at": "2026-12-08T04:55:35Z"
+      },
+      {
+        "id": 848809124,
+        "name": "Xmemos-v1.0.5-windows-x64-portable.zip",
+        "size": 4620168,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-windows-x64-portable.zip",
+        "content_type": "application/zip",
+        "updated_at": "2026-12-08T04:56:01Z"
+      },
+      {
+        "id": 848809173,
+        "name": "Xmemos-v1.0.5-windows-x64-setup.exe",
+        "size": 3982570,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.5/Xmemos-v1.0.5-windows-x64-setup.exe",
+        "content_type": "application/octet-stream",
+        "updated_at": "2026-12-08T04:56:02Z"
+      }
+    ]
+  },
+  {
     "id": 473000602,
     "tag_name": "v1.0.2",
     "name": "Xmemos v1.0.2",
@@ -13,7 +187,7 @@
         "id": 847745804,
         "name": "Xmemos-v1.0.2-android-arm64-v8a-release.apk",
         "size": 13084104,
-        "download_count": 0,
+        "download_count": 4,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-android-arm64-v8a-release.apk",
         "content_type": "application/vnd.android.package-archive",
         "updated_at": "2026-12-07T23:00:26Z"
@@ -22,7 +196,7 @@
         "id": 847745968,
         "name": "Xmemos-v1.0.2-android-arm64-v8a-release.apk.idsig",
         "size": 109011,
-        "download_count": 0,
+        "download_count": 6,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-android-arm64-v8a-release.apk.idsig",
         "content_type": "application/octet-stream",
         "updated_at": "2026-12-07T23:00:28Z"
@@ -31,7 +205,7 @@
         "id": 847746058,
         "name": "Xmemos-v1.0.2-android-armeabi-v7a-release.apk",
         "size": 10343882,
-        "download_count": 0,
+        "download_count": 2,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-android-armeabi-v7a-release.apk",
         "content_type": "application/vnd.android.package-archive",
         "updated_at": "2026-12-07T23:00:30Z"
@@ -40,7 +214,7 @@
         "id": 847746176,
         "name": "Xmemos-v1.0.2-android-armeabi-v7a-release.apk.idsig",
         "size": 88531,
-        "download_count": 0,
+        "download_count": 6,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-android-armeabi-v7a-release.apk.idsig",
         "content_type": "application/octet-stream",
         "updated_at": "2026-12-07T23:00:31Z"
@@ -49,7 +223,7 @@
         "id": 847746278,
         "name": "Xmemos-v1.0.2-android-universal-release.apk",
         "size": 42559141,
-        "download_count": 0,
+        "download_count": 2,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-android-universal-release.apk",
         "content_type": "application/vnd.android.package-archive",
         "updated_at": "2026-12-07T23:00:34Z"
@@ -58,7 +232,7 @@
         "id": 847746517,
         "name": "Xmemos-v1.0.2-android-universal-release.apk.idsig",
         "size": 342483,
-        "download_count": 0,
+        "download_count": 6,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-android-universal-release.apk.idsig",
         "content_type": "application/octet-stream",
         "updated_at": "2026-12-07T23:00:37Z"
@@ -67,7 +241,7 @@
         "id": 847746601,
         "name": "Xmemos-v1.0.2-android-x86_64-release.apk",
         "size": 13870533,
-        "download_count": 0,
+        "download_count": 2,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-android-x86_64-release.apk",
         "content_type": "application/vnd.android.package-archive",
         "updated_at": "2026-12-07T23:00:39Z"
@@ -76,7 +250,7 @@
         "id": 847746745,
         "name": "Xmemos-v1.0.2-android-x86_64-release.apk.idsig",
         "size": 117203,
-        "download_count": 0,
+        "download_count": 6,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-android-x86_64-release.apk.idsig",
         "content_type": "application/octet-stream",
         "updated_at": "2026-12-07T23:00:41Z"
@@ -85,7 +259,7 @@
         "id": 847746827,
         "name": "Xmemos-v1.0.2-linux-aarch64.AppImage",
         "size": 81803784,
-        "download_count": 0,
+        "download_count": 1,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-linux-aarch64.AppImage",
         "content_type": "application/vnd.appimage",
         "updated_at": "2026-12-07T23:00:45Z"
@@ -94,7 +268,7 @@
         "id": 847747052,
         "name": "Xmemos-v1.0.2-linux-aarch64.flatpak",
         "size": 4198560,
-        "download_count": 0,
+        "download_count": 1,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-linux-aarch64.flatpak",
         "content_type": "application/vnd.flatpak",
         "updated_at": "2026-12-07T23:00:46Z"
@@ -103,7 +277,7 @@
         "id": 847747132,
         "name": "Xmemos-v1.0.2-linux-x86_64.AppImage",
         "size": 83745272,
-        "download_count": 0,
+        "download_count": 1,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-linux-x86_64.AppImage",
         "content_type": "application/vnd.appimage",
         "updated_at": "2026-12-07T23:00:51Z"
@@ -112,7 +286,7 @@
         "id": 847747356,
         "name": "Xmemos-v1.0.2-linux-x86_64.flatpak",
         "size": 4457968,
-        "download_count": 0,
+        "download_count": 2,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-linux-x86_64.flatpak",
         "content_type": "application/vnd.flatpak",
         "updated_at": "2026-12-07T23:00:52Z"
@@ -121,7 +295,7 @@
         "id": 847747447,
         "name": "Xmemos-v1.0.2-macos-arm64.dmg",
         "size": 5732884,
-        "download_count": 0,
+        "download_count": 1,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-macos-arm64.dmg",
         "content_type": "application/x-apple-diskimage",
         "updated_at": "2026-12-07T23:00:54Z"
@@ -130,7 +304,7 @@
         "id": 847747564,
         "name": "Xmemos-v1.0.2-macos-x64.dmg",
         "size": 6018831,
-        "download_count": 0,
+        "download_count": 1,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-macos-x64.dmg",
         "content_type": "application/x-apple-diskimage",
         "updated_at": "2026-12-07T23:00:56Z"
@@ -139,7 +313,7 @@
         "id": 847745635,
         "name": "Xmemos-v1.0.2-SHA256SUMS.txt",
         "size": 1707,
-        "download_count": 0,
+        "download_count": 1,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-SHA256SUMS.txt",
         "content_type": "text/plain; charset=utf-8",
         "updated_at": "2026-12-07T23:00:23Z"
@@ -157,7 +331,7 @@
         "id": 847747654,
         "name": "Xmemos-v1.0.2-windows-x64-portable.zip",
         "size": 4615631,
-        "download_count": 0,
+        "download_count": 2,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-windows-x64-portable.zip",
         "content_type": "application/zip",
         "updated_at": "2026-12-07T23:00:58Z"
@@ -166,7 +340,7 @@
         "id": 847747730,
         "name": "Xmemos-v1.0.2-windows-x64-setup.exe",
         "size": 3979031,
-        "download_count": 0,
+        "download_count": 1,
         "browser_download_url": "https://github.com/gnurendang/xmemos/releases/download/v1.0.2/Xmemos-v1.0.2-windows-x64-setup.exe",
         "content_type": "application/octet-stream",
         "updated_at": "2026-12-07T23:00:59Z"

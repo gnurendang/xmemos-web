@@ -38,9 +38,9 @@ This file is the **Single Source of Truth (SSOT)** for every AI coding assistant
   - Cloudflare Pages domain: `https://xmemos.pages.dev`.
   - Keep `@astrojs/sitemap` configured with `/404` excluded, `SeoHead.astro` emitting absolute `og:image` URLs, `/404` marked `noindex={true}`, and all JSON-LD serialized strictly via `serializeJsonLd()` (`src/lib/seo/jsonld.ts`).
 - **Mandatory `<ClientRouter />` Script Lifecycle**: `BaseLayout.astro` enables `<ClientRouter fallback="swap" />` from `'astro:transitions'`. Every `<script>` block in `.astro` files MUST initialize inside `document.addEventListener('astro:page-load', init)` and tear down global listeners/intervals inside `document.addEventListener('astro:before-swap', cleanup)` via `AbortController`.
-- **Instant Zero-Flicker `/download` Auto-Update & 3-Minute SWR Invariants (`docs/EVENT_DRIVEN_RELEASES.md`)**:
+- **Instant Zero-Flicker `/download` Auto-Update & 2-Minute SWR & Anti-Stale-Disk-Cache Invariants (`docs/EVENT_DRIVEN_RELEASES.md`)**:
   - **NEVER** revert `ReleaseExplorer.svelte` to an unconditional blocking fetch on `onMount()`, and **ALWAYS** auto-advance `selectedTag` to newly published releases via `userPickedVersion` tracking.
-  - Keep `CLIENT_FRESH_TTL_MS = 180_000` and edge `ISOLATE_TTL_MS = 180_000` (with 0-cost ETag `304`) to minimize Cloudflare Pages Function invocations while staying fresh.
+  - Keep `CLIENT_FRESH_TTL_MS = 120_000` and edge `ISOLATE_TTL_MS = 120_000` (with 0-cost ETag `304`), ALWAYS separate `Cache-Control: no-cache, max-age=0, must-revalidate` (browser) from `Cloudflare-CDN-Cache-Control: public, max-age=120` (edge CDN), NEVER put `stale-while-revalidate=86400` on browser `Cache-Control` for `/api/releases`, and keep `cache: 'no-store'` in `fetchReleasesSmart()` + `client:load` + `pageshow` bfcache listener.
   - Keep `detectVisitorOs()` checking `android` **before** `linux` (Android UA strings contain `"Linux"`).
   - Keep `classifyFormat()` checking `.apk.idsig` and `signing-cert` **before** `.apk`.
 - **DaisyUI v5 Tree-Shaking**: Keep `@plugin "daisyui" { themes: light --default; include: button, checkbox, select, table; logs: false; }` in `src/styles/global.css`.
